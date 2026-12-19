@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061017">
+<title>Diamora Shop</title>
+<meta name="claude:search" content="Diamora Shop is a premium game-store style top-up page for buying Free Fire diamonds, memberships, Evo Access and level-up packs in AZN. Visitors enter a player ID, browse large illustrated tiles with gem piles and gold price buttons, adjust quantities and check out from a sticky cart bar. It looks like an in-game item shop with HUD frames and chamfered panels.">
+<meta name="description" content="Diamora Shop — Free Fire almazları, üzvlüklər, Evo Access və səviyyə paketləri manatla. Endirimli qiymətlər, sürətli çatdırılma, yalnız Player ID.">
+<meta property="og:title" content="Diamora Shop — Free Fire almaz mağazası">
+<meta property="og:description" content="Almaz, üzvlük və paketlər manatla, 45%-ə qədər endirimlə.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 37 14 20 38 3 14Z' fill='%232fa8f0'/%3E%3Cpath d='M3 14h34L20 38Z' fill='%231253b5'/%3E%3Cpath d='M11 14 20 2l9 12Z' fill='%238fe0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800;900&family=Saira+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--price:#ffcf3a;--btn:#2fd27a;--btnt:#04260f;--goldt:#2a1700;--fh:"Saira Condensed","Exo 2",sans-serif;--fb:"Exo 2",system-ui,sans-serif;--fp:"Saira Condensed","Exo 2",sans-serif;--z:1;color-scheme:dark;--bg:#061017;--p1:#0c1d26;--p2:#12303b;--line:#1f4250;--ink:#eef7fa;--mute:#8fb0bb;--gold:#ffc933;--gold2:#ff9e1b;--red:#ff3b4e;--gem:#5fe6ff;--ok:#3ee08f;--hh:62px;--cut:14px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;zoom:var(--z);background:radial-gradient(90% 50% at 50% -10%,var(--p2) 0%,transparent 70%),var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip}
+body.has-bar{padding-bottom:96px}
+h1,h2,h3{margin:0;line-height:1;font-family:var(--fh);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--gem);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.cut{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;--cut:10px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 55%,#fff),var(--gold) 45%,var(--gold2));color:var(--goldt);font:800 17px var(--fh);text-transform:uppercase;letter-spacing:.03em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.gbtn:active{filter:brightness(.92)}
+.dbtn{background:linear-gradient(180deg,#1b4655,#12303b);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+@media(max-width:640px){:root{--hh:56px}.wrap{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>
+try{const d=JSON.parse(localStorage.getItem("dmset")||"null");if(d&&d.vars){const r=document.documentElement;for(const k in d.vars)r.style.setProperty(k,d.vars[k]);for(const k in d.attrs||{})r.dataset[k]=d.attrs[k];(d.fonts||[]).forEach(u=>{const l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)})}}catch(e){}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gmA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0ff"/><stop offset=".4" stop-color="#2fa8f0"/><stop offset="1" stop-color="#1253b5"/></linearGradient>
+<linearGradient id="skA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6a3a"/><stop offset="1" stop-color="#5c3a1c"/></linearGradient>
+<linearGradient id="wdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b28"/><stop offset="1" stop-color="#4b2c15"/></linearGradient>
+</defs></svg>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:rgba(6,16,23,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:10px;height:var(--hh)}
+.nav .links{margin-right:12px}
+.logo{display:flex;align-items:center;gap:9px;font:900 23px/1 var(--fh);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.logo b{color:var(--gold)}
+.links{display:flex;gap:24px;margin-left:auto;color:var(--mute);font-weight:700}
+.links a:hover{color:var(--ink)}
+.cartbtn{position:relative;width:46px;height:44px;border:0;--cut:9px;background:var(--p2);display:grid;place-items:center}
+.cartwrap{position:relative}
+.cartwrap i{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);font:800 11px/20px var(--fb);font-style:normal;text-align:center;z-index:2}
+.cartwrap i:empty{display:none}
+.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.setbtn{width:46px;height:44px;border:0;--cut:9px;background:var(--p2);display:grid;place-items:center;margin-left:4px}
+.setbtn:hover svg{transform:rotate(60deg)}.setbtn svg{transition:transform .4s}
+@media(max-width:760px){.links{display:none}.setbtn{margin-left:auto}.logo{font-size:20px}}
+</style>
+<header>
+  <div class="wrap nav">
+    <a class="logo" lang="en" href="#top"><svg width="26" height="26" viewBox="0 0 40 40"><path d="M20 2 37 14 20 38 3 14Z" fill="#2fa8f0"/><path d="M3 14h34L20 38Z" fill="#1253b5"/><path d="M11 14 20 2l9 12Z" fill="#8fe0ff"/></svg>Diamora<b>Shop</b></a>
+    <nav class="links"><a href="#magaza">Mağaza</a><a href="#nece">Necə işləyir</a><a href="#sual">Suallar</a></nav>
+    <button class="setbtn cut" id="openSet" aria-label="Ayarlar"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+    <div class="cartwrap" id="cartwrap"><button class="cartbtn cut" id="openCart" aria-label="Səbət"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg></button><i id="cartCount"></i></div>
+  </div>
+</header>
+
+<style>
+.banner{position:relative;margin-top:16px;--cut:22px;background:linear-gradient(110deg,#0f3442 0%,#0b2530 45%,#1a1430 100%);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;min-height:300px}
+.banner::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-55deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.banner::after{content:"";position:absolute;inset:0;border:1px solid rgba(95,230,255,.25);clip-path:inherit;pointer-events:none}
+.bx{position:relative;padding:30px 30px 30px 34px}
+.flag{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;background:var(--red);font:800 15px var(--fh);text-transform:uppercase;letter-spacing:.04em;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.banner h1{font-size:clamp(38px,6vw,68px);margin:14px 0 10px;font-style:italic}
+.banner h1 em{font-style:inherit;color:var(--gold)}
+.banner p{margin:0 0 20px;color:#bcd7df;max-width:460px}
+.bact{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.timer{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px;font-weight:700}
+.timer b{min-width:34px;padding:4px 0;text-align:center;background:rgba(0,0,0,.35);color:var(--ink);font:800 18px var(--fh)}
+.bart{position:relative;height:100%;min-height:260px}
+.bart svg{position:absolute;inset:0;width:100%;height:100%}
+.shine{animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{50%{opacity:.35}}
+.bob{animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:760px){
+ .banner{grid-template-columns:1fr;min-height:0;margin-top:12px;--cut:16px}
+ .bart{order:-1;min-height:130px;height:130px}
+ .bx{padding:6px 18px 22px}
+ .banner p{font-size:14.5px;margin-bottom:16px}
+ .bact .gbtn{flex:1}
+ .bact .dbtn{display:none}
+}
+</style>
+<div class="wrap" id="top">
+  <section class="banner cut">
+    <div class="bx">
+      <span class="flag">Qış festivalı · 45%-ə qədər endirim</span>
+      <h1>Almaz <em>Mağazası</em></h1>
+      <p>Free Fire üçün almaz, üzvlük və paketlər — manatla, dəqiqələr içində hesabında.</p>
+      <div class="bact"><a class="gbtn" href="#magaza">İndi al</a><a class="gbtn dbtn" href="#nece">Necə işləyir?</a></div>
+    </div>
+    <div class="bart" aria-hidden="true">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="bg1"><stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="bg2"><stop offset="0" stop-color="#ffc933" stop-opacity=".35"/><stop offset="1" stop-color="#ffc933" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="160" r="150" fill="url(#bg1)"/>
+        <ellipse cx="200" cy="262" rx="150" ry="22" fill="url(#bg2)"/>
+        <g class="shine" stroke="#bff6ff" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M70 70v16M62 78h16"/><path d="M335 60v12M329 66h12"/><path d="M350 190v10M345 195h10"/></g>
+        <g id="bpile" class="bob"></g>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<style>
+.idbar{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;--cut:12px;background:var(--p1);box-shadow:inset 0 0 0 1px var(--line)}
+.idbar .lb{font:800 18px var(--fh);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.idbar .lb span{display:grid;place-items:center;width:30px;height:30px;background:var(--gold);color:var(--goldt);font-weight:900;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.idbar input{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);background:#071820;color:var(--ink);font:600 16px var(--fb);letter-spacing:.02em}
+.idbar input:focus{border-color:var(--gem);outline:0}
+.idbar .st{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.idbar .st.ok{color:var(--ok)}
+.trust{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:10px}
+.trust::-webkit-scrollbar{display:none}
+.trust span{flex:none;display:flex;align-items:center;gap:7px;padding:7px 12px;background:rgba(18,48,59,.6);font-size:13px;font-weight:700;color:#cfe6ec}
+.trust svg{width:16px;height:16px;color:var(--gem)}
+@media(max-width:640px){.idbar{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}.idbar .st{order:3}}
+</style>
+<div class="wrap">
+  <div class="idbar cut">
+    <label class="lb" for="topId"><span>1</span>Player ID</label>
+    <input id="topId" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Oyun ID-ni daxil et, məs. 1234567890">
+    <span class="st" id="idState">ID daxil edilməyib</span>
+  </div>
+  <div class="trust">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>1–5 dəq çatdırılma</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/></svg>Şifrə istənmir</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Kart · M10 · MilliÖn</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Canlı dəstək</span>
+  </div>
+</div>
+
+<style>
+#magaza{padding:26px 0 40px}
+.shead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.shead .lb span{display:grid;place-items:center;width:30px;height:30px;background:var(--gold);color:var(--goldt);font:900 18px var(--fh);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.shead h2{font-size:30px;font-style:italic}
+.tabsbar{position:sticky;top:var(--hh);z-index:20;margin:0 -18px 16px;padding:10px 18px;background:rgba(6,16,23,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border:0;background:var(--p1);color:var(--mute);font:800 17px var(--fh);text-transform:uppercase;letter-spacing:.03em;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:background .15s,color .15s}
+.tabs button[aria-pressed=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 55%,#fff),var(--gold) 50%,var(--gold2));color:var(--goldt)}
+.group{position:relative;--cut:18px;margin-bottom:22px;padding:16px;background:linear-gradient(180deg,var(--gbg),rgba(10,16,20,.6) 260px),#0a1014}
+.group::after{content:"";position:absolute;inset:0;clip-path:inherit;box-shadow:inset 0 3px 0 var(--gc),inset 0 0 0 1px color-mix(in srgb,var(--gc) 30%,transparent);pointer-events:none}
+.gh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.gi{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#0b1115;box-shadow:inset 0 0 0 1.5px var(--gc);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.gt{flex:1}
+.gt h3{font-size:24px;font-style:italic;color:var(--gc)}
+.gt p{margin:3px 0 0;color:#9aa8b0;font-size:13px;line-height:1.3}
+.gn{flex:none;padding:4px 10px;background:rgba(0,0,0,.35);color:#cfd9de;font-size:12.5px;font-weight:800}
+@media(max-width:640px){.group{--cut:14px;padding:12px 10px;margin:0 -2px 16px}.gh{gap:10px;margin-bottom:12px}.gi{width:40px;height:40px}.gt h3{font-size:21px}.gt p{font-size:12px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+@media(max-width:640px){.tabsbar{margin:0 -12px 14px;padding:8px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shead h2{font-size:26px}}
+</style>
+<style>
+.tile{position:relative;--cut:16px;display:flex;flex-direction:column;background:linear-gradient(180deg,#161c21,#101519);cursor:pointer;user-select:none;transition:transform .15s,filter .15s}
+.tile::after{content:"";position:absolute;inset:0;clip-path:inherit;box-shadow:inset 0 0 0 1px #2a343b;pointer-events:none}
+.tile:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.tile:active{transform:scale(.98)}
+.tile.in::after{box-shadow:inset 0 0 0 2px var(--btn)}
+.tile .art{position:relative;height:138px;display:grid;place-items:center;background:radial-gradient(55% 60% at 50% 58%,#232c33,transparent 75%),#12171b;border-bottom:1px solid #222b31}
+.tile .art svg{width:132px;height:121px;overflow:visible}
+.disc{position:absolute;top:0;left:0;z-index:2;padding:5px 12px 5px 12px;background:#d8394a;font:900 15px/1 var(--fh);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.rib{position:absolute;top:8px;right:8px;z-index:2;padding:3px 8px;background:#0b0f12;border:1px solid #c9a14a;color:#e5c06a;font:800 11.5px/1.2 var(--fh);text-transform:uppercase;letter-spacing:.04em}
+.qb{position:absolute;bottom:8px;right:8px;z-index:2;min-width:30px;padding:2px 8px;background:var(--btn);color:var(--btnt);font:900 15px/1.3 var(--fh);text-align:center;clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px)}
+.tile .bd{padding:12px 12px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;flex:1}
+.tile .amt{display:flex;align-items:baseline;justify-content:center;gap:6px;font:900 30px/1 var(--fh);text-transform:uppercase;color:#f1f4f6}
+.tile .amt small{font-size:15px;color:var(--tc);font-weight:800;letter-spacing:.04em}
+.tile .nm{font:800 20px/1.05 var(--fh);text-transform:uppercase;color:#f1f4f6}
+.tile .sub{max-width:100%;color:#8a979f;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .pr{margin-top:auto;padding-top:8px;display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tile .pr b{font:900 30px/1 var(--fp);color:var(--price);text-shadow:0 0 18px color-mix(in srgb,var(--price) 30%,transparent);white-space:nowrap}
+.tile .pr b span{font-size:20px}
+.tile .pr s{font-size:13px;color:#7d8a92;white-space:nowrap}
+.tile .ctl{margin-top:8px;width:100%}
+.pbtn{width:100%;min-height:46px;padding:0 10px;border:0;--cut:9px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 65%,#fff),var(--btn) 45%,color-mix(in srgb,var(--btn) 72%,#000));color:var(--btnt);display:flex;align-items:center;justify-content:center;gap:7px;font:800 18px/1 var(--fh);text-transform:uppercase;letter-spacing:.03em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.stp{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;min-height:46px;--cut:9px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));background:color-mix(in srgb,var(--btn) 10%,#05080a);box-shadow:inset 0 0 0 2px var(--btn)}
+.stp button{border:0;background:var(--btn);color:var(--btnt);font:900 24px/1 var(--fb)}
+.stp button:active{filter:brightness(.9)}
+.stp span{display:grid;place-items:center;text-align:center;font:800 16px/1 var(--fb)}
+.stp small{display:block;margin-top:2px;font:700 11px var(--fb);color:var(--mute)}
+@media(max-width:640px){
+ .tile{--cut:13px}
+ .tile .art{height:120px}
+ .tile .art svg{width:116px;height:106px}
+ .disc{font-size:15px;padding:4px 10px 4px 11px}
+ .rib{font-size:10.5px;padding:2px 6px;top:6px;right:6px}
+ .tile .bd{padding:10px 10px 10px}
+ .tile .amt{font-size:27px}
+ .tile .nm{font-size:19px}
+ .tile .sub{font-size:12px}
+ .pbtn{font-size:17px;min-height:44px}
+ .tile .pr b{font-size:28px}
+ .tile .pr{gap:6px}
+ .stp{grid-template-columns:40px minmax(0,1fr) 40px;min-height:44px}
+}
+@media(max-width:350px){.tile .amt{font-size:23px}.tile .nm{font-size:17px}.tile .pr b{font-size:24px}.pbtn svg{display:none}}
+</style>
+<section id="magaza">
+  <div class="wrap">
+    <div class="shead"><span class="lb"><span>2</span></span><h2>Paket seç</h2></div>
+    <div class="tabsbar"><div class="tabs" id="tabs" role="toolbar" aria-label="Kateqoriya"></div></div>
+    <div id="grid"></div>
+    <p style="color:var(--mute);font-size:12.5px;margin:4px 0 0">Bütün qiymətlər AZN ilədir. Free Fire Garena-nın ticarət nişanıdır; Diamora Shop müstəqil satıcıdır və Garena ilə əlaqəli deyil.</p>
+  </div>
+</section>
+
+<style>
+#nece{padding:40px 0;margin-top:10px;background:linear-gradient(180deg,#0d2530,#091b23);border-block:1px solid #1d4250}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{--cut:14px;padding:20px;background:#061017;position:relative}
+.step::after{content:"";position:absolute;inset:0;clip-path:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+.step .n{display:grid;place-items:center;width:40px;height:40px;background:var(--gold);color:var(--goldt);font:900 22px var(--fh);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-bottom:12px}
+.step h3{font-size:22px;margin-bottom:6px}
+.step p{margin:0;color:var(--mute);font-size:14.5px}
+.sec-h{font-size:30px;font-style:italic;margin-bottom:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:8px}.step{display:grid;grid-template-columns:40px 1fr;gap:2px 12px;padding:14px;align-items:center}.step .n{grid-row:span 2;margin:0}.step h3{font-size:19px;margin:0}.step p{font-size:13.5px}.sec-h{font-size:26px}}
+#sual{padding:20px 0 40px;content-visibility:auto;contain-intrinsic-size:auto 600px}
+#nece{content-visibility:auto;contain-intrinsic-size:auto 420px}
+details{margin-bottom:8px;padding:0 16px;background:#0c171d;border-left:3px solid var(--gold)}
+details[open]{background:#10202a}
+summary{list-style:none;cursor:pointer;padding:15px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--gold);font:800 26px/1 var(--fh);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 16px;color:var(--mute);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+</style>
+<section id="nece">
+  <div class="wrap">
+    <h2 class="sec-h">3 addımda almaz</h2>
+    <div class="steps">
+      <div class="step cut"><div class="n">1</div><h3>ID-ni yaz</h3><p>Oyunda profilinə toxun — adının altındakı rəqəmlər ID-ndir.</p></div>
+      <div class="step cut"><div class="n">2</div><h3>Paketi seç</h3><p>Yaşıl düyməyə toxun. Eyni paketdən bir neçə dənə ala bilərsən.</p></div>
+      <div class="step cut"><div class="n">3</div><h3>Ödə və oyna</h3><p>Sifarişi göndər, ödənişi təsdiqlə — almazlar hesabına yüklənir.</p></div>
+    </div>
+  </div>
+</section>
+<section id="sual"><div class="wrap"><h2 class="sec-h">Suallar</h2><div id="faq" style="max-width:820px"></div></div></section>
+<footer><div class="wrap"><a class="logo" lang="en" href="#top" style="font-size:19px">Diamora<b>Shop</b></a><span>© 2026 Diamora Shop · Free Fire Garena-nın ticarət nişanıdır.</span></div></footer>
+
+<style>
+.bar{position:fixed;left:50%;bottom:12px;z-index:35;width:min(620px,calc(100% - 20px));transform:translate(-50%,150%);transition:transform .3s cubic-bezier(.2,.9,.3,1.15);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;--cut:14px;background:rgba(12,29,38,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);filter:drop-shadow(0 14px 24px rgba(0,0,0,.7))}
+.bar.on{transform:translate(-50%,0)}
+.bar::after{content:"";position:absolute;inset:0;clip-path:inherit;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent);pointer-events:none}
+.bar .bi{position:relative;flex:none;width:44px;height:44px;border:0;--cut:8px;background:var(--p2);display:grid;place-items:center}
+.bar .bc{position:absolute;top:2px;left:34px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);font:800 11px/20px var(--fb);text-align:center}
+.bar .bt{flex:1;line-height:1.15}
+.bar .bt b{font:900 24px var(--fp)}
+.bar .bt span{display:block;color:var(--ok);font-size:12px;font-weight:700;white-space:nowrap}
+.bar .gbtn{min-height:46px;padding:0 16px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--p1);border-left:1px solid var(--line);z-index:50;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.drawer.on{transform:none}
+.grab{display:none;width:44px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:24px;flex:1;font-style:italic}
+.clr{border:0;background:transparent;color:var(--mute);font-weight:700;font-size:13px;min-height:44px}
+.x{width:44px;height:44px;border:0;--cut:8px;background:var(--p2);font-size:17px}
+.items{flex:1;overflow-y:auto;padding:4px 16px;overscroll-behavior:contain}
+.it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .th{grid-row:span 2;width:52px;height:52px;display:grid;place-items:center;--cut:8px;background:#12171b}
+.it .th svg{width:46px;height:42px}
+.it .nm b{display:block;font:800 18px/1.1 var(--fh);text-transform:uppercase}
+.it .nm span{color:var(--mute);font-size:12.5px}
+.it .lt{font:900 19px var(--fp);text-align:right}
+.it .qty{grid-column:2/4;display:flex;align-items:center;justify-content:space-between}
+.q{display:flex;align-items:center;background:#071820;box-shadow:inset 0 0 0 1px var(--line)}
+.q button{width:40px;height:38px;border:0;background:transparent;font-size:19px;font-weight:800;color:var(--gold)}
+.q span{min-width:26px;text-align:center;font-weight:800}
+.del{border:0;background:transparent;color:var(--mute);font-size:13px;font-weight:700;min-height:38px}
+.empty{color:var(--mute);text-align:center;padding:46px 0}
+.empty .gbtn{margin-top:14px}
+.df{padding:12px 16px 16px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;margin-bottom:5px;color:var(--mute);font-size:14px}
+.row.tot{color:var(--ink);font:900 26px var(--fh);margin:8px 0 12px;text-transform:uppercase}
+.df .gbtn,.acts .gbtn{width:100%}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal.on{opacity:1;pointer-events:auto}
+.box{width:min(470px,100%);max-height:92vh;overflow-y:auto;background:var(--p1);padding:22px;--cut:18px;transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.box h3{font-size:30px;font-style:italic}
+.box .sub{color:var(--mute);margin:4px 0 0;font-size:14px}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.mini span{padding:4px 9px;background:#071820;font-size:12.5px;font-weight:700}
+.box label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 6px}
+.box input[type=text],.box input[type=tel]{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);background:#071820;color:var(--ink);font:16px var(--fb)}
+.box input:focus{border-color:var(--gem);outline:0}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pays label{position:relative;margin:0;min-height:48px;display:grid;place-items:center;background:#071820;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-weight:800}
+.pays input{position:absolute;opacity:0;pointer-events:none}
+.pays label:has(input:checked){box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
+.pays label:has(input:focus-visible){outline:2px solid var(--gem)}
+.err{color:#ff7a84;font-size:13px;min-height:18px;margin-top:6px}
+.acts{display:grid;gap:8px}
+.ok{text-align:center}
+.ok .code{font:900 30px var(--fh);color:var(--gold);letter-spacing:.06em;margin:8px 0}
+.sum{background:#071820;padding:12px;text-align:left;font-size:13.5px;white-space:pre-line;color:var(--mute);margin:12px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160px);background:var(--gold);color:var(--goldt);padding:10px 18px;font:800 16px var(--fh);text-transform:uppercase;letter-spacing:.03em;z-index:70;transition:transform .25s;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.toast.on{transform:translate(-50%,0)}
+body.has-bar .toast.on{transform:translate(-50%,-86px)}
+@media(max-width:640px){
+ .bar{bottom:8px;gap:10px;padding:8px 8px 8px 10px}
+ .bar .bt b{font-size:22px}
+ .bar .gbtn{font-size:16px;padding:0 14px}
+ .drawer{top:auto;left:0;width:100%;max-height:86vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(100%)}
+ .grab{display:block}
+ .modal{place-items:end stretch;padding:0}
+ .box{width:100%;--cut:0px;border-radius:18px 18px 0 0;padding:18px 16px 20px;transform:translateY(40px)}
+ .modal.on .box{transform:none}
+}
+</style>
+<div class="bar cut" id="bar">
+  <button class="bi cut" id="barCart" aria-label="Səbəti aç"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg></button>
+  <span class="bc" id="barCount"></span>
+  <div class="bt"><b id="barTot">0 ₼</b><span id="barSave"></span></div>
+  <button class="gbtn" id="barGo">Səbət →</button>
+</div>
+<style>
+.sp{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:55;display:flex;flex-direction:column;background:var(--p1);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+.sp.on{transform:none}
+.sp .dh h3{display:flex;align-items:center;gap:10px}
+.sbody{flex:1;overflow-y:auto;padding:6px 16px 20px;overscroll-behavior:contain}
+.sg{padding:16px 0;border-bottom:1px solid var(--line)}
+.sg:last-child{border:0}
+.sg h4{margin:0 0 4px;font:800 18px var(--fh);text-transform:uppercase;letter-spacing:.02em}
+.sg>p{margin:0 0 12px;color:var(--mute);font-size:13px}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.th{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:0;background:var(--bg);text-align:left;box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.th[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold)}
+.th .dots{flex:none;display:grid;grid-template-columns:repeat(2,14px);gap:3px}
+.th .dots i{width:14px;height:14px;border-radius:3px}
+.th b{font-size:13.5px;line-height:1.2}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw button{width:40px;height:40px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.sw button[aria-pressed=true]{border-color:var(--ink);transform:scale(1.08)}
+.cpick{position:relative;width:40px;height:40px;border-radius:50%;overflow:hidden;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);border:2px solid var(--line)}
+.cpick input{position:absolute;inset:-8px;width:60px;height:60px;opacity:0;cursor:pointer}
+.row2{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.row2 label{font-weight:700;font-size:13.5px;color:#cfdde2}
+.sel{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--fb)}
+.fprev{margin:6px 0 0;padding:12px;background:var(--bg);border:1px dashed var(--line)}
+.fprev .a{font:800 24px/1.1 var(--fh);text-transform:uppercase}
+.fprev .b{font:500 14px/1.4 var(--fb);color:var(--mute);margin:4px 0}
+.fprev .c{font:900 26px/1 var(--fp);color:var(--price)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{min-height:40px;border:0;background:transparent;color:var(--mute);font:700 14px var(--fb)}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--goldt)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer}
+.tg span{font-weight:700;font-size:14.5px}
+.tg small{display:block;color:var(--mute);font-weight:500;font-size:12.5px}
+.tg input{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;border-radius:14px;background:#33434b;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg input:checked{background:var(--btn)}
+.tg input:checked::after{transform:translateX(20px)}
+.sfoot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.sfoot .gbtn{width:100%;font-size:15px;padding:0 10px}
+@media(max-width:640px){.sp{top:auto;left:0;width:100%;max-height:90vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(100%)}}
+/* Görünüş rejimləri */
+:root[data-shape=round] .cut,:root[data-shape=round] .tile,:root[data-shape=round] .pbtn,:root[data-shape=round] .gbtn,:root[data-shape=round] .stp,:root[data-shape=round] .group,:root[data-shape=round] .th,:root[data-shape=round] .gi,:root[data-shape=round] .tabs button,:root[data-shape=round] .disc,:root[data-shape=round] .flag,:root[data-shape=round] .toast,:root[data-shape=round] .qb{clip-path:none!important;border-radius:14px}
+:root[data-shape=round] .pbtn,:root[data-shape=round] .gbtn,:root[data-shape=round] .stp,:root[data-shape=round] .tabs button{border-radius:12px}
+:root[data-shape=round] .disc{border-radius:0 0 12px 0}
+:root[data-shape=round] .tile::after,:root[data-shape=round] .group::after,:root[data-shape=round] .bar::after,:root[data-shape=round] .step::after,:root[data-shape=round] .banner::after{border-radius:inherit}
+:root[data-shape=round] .idbar input,:root[data-shape=round] .sel{border-radius:10px}
+:root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important}
+:root[data-old=off] .tile .pr s,:root[data-old=off] .it .nm s{display:none}
+:root[data-disc=off] .disc{display:none}
+:root[data-sub=off] .tile .sub,:root[data-sub=off] .gt p{display:none}
+:root[data-size=big] .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+:root[data-size=small] .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+:root[data-size=small] .tile .art{height:104px}:root[data-size=small] .tile .art svg{width:96px;height:88px}
+@media(max-width:640px){:root[data-size=big] .grid{grid-template-columns:minmax(0,1fr)}:root[data-size=big] .tile .art{height:150px}:root[data-size=big] .tile .art svg{width:150px;height:136px}:root[data-size=small] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root[data-glow=off] .tile .pr b{text-shadow:none}
+:root[data-pattern=off] .banner::before,:root[data-pattern=off] .tile .art::before{display:none}
+</style>
+<aside class="sp" id="sp" aria-label="Ayarlar">
+  <div class="grab"></div>
+  <div class="dh"><h3>Ayarlar</h3><button class="x cut" data-close aria-label="Bağla">✕</button></div>
+  <div class="sbody">
+    <div class="sg"><h4>Rəng mövzusu</h4><p>Saytın ümumi rəng dəsti.</p><div class="themes" id="themes"></div></div>
+    <div class="sg"><h4>Vurğu rəngi</h4><p>Düymələr, nişanlar və başlıqlar.</p><div class="sw" id="swAcc"></div></div>
+    <div class="sg"><h4>Qiymət rəngi</h4><p>Endirimli, ödəniləcək qiymətlər.</p><div class="sw" id="swPrice"></div></div>
+    <div class="sg"><h4>"Səbətə at" düyməsi</h4><div class="sw" id="swBtn"></div></div>
+    <div class="sg"><h4>Fon</h4><div class="seg" id="segBg"></div></div>
+    <div class="sg"><h4>Şriftlər</h4><p>Hər hissə üçün ayrıca şrift seç.</p>
+      <div class="row2"><label for="fH">Başlıqlar</label><select class="sel" id="fH"></select></div>
+      <div class="row2"><label for="fB">Mətn</label><select class="sel" id="fB"></select></div>
+      <div class="row2"><label for="fP">Qiymətlər</label><select class="sel" id="fP"></select></div>
+      <div class="fprev"><div class="a">572 Almaz</div><div class="b">Ən çox seçilən paket · sürətli çatdırılma</div><div class="c">6.58 ₼</div></div>
+    </div>
+    <div class="sg"><h4>Forma və ölçü</h4>
+      <p>Künclər</p><div class="seg" id="segShape"></div>
+      <p style="margin-top:12px">Kart ölçüsü</p><div class="seg" id="segSize"></div>
+      <p style="margin-top:12px">Yazı ölçüsü</p><div class="seg" id="segZoom"></div>
+    </div>
+    <div class="sg"><h4>Göstər / gizlət</h4>
+      <label class="tg"><span>Köhnə qiymətlər<small>Üstündən xətt çəkilmiş qiymət</small></span><input type="checkbox" id="tOld"></label>
+      <label class="tg"><span>Endirim nişanları<small>-35% kimi qırmızı nişan</small></span><input type="checkbox" id="tDisc"></label>
+      <label class="tg"><span>Qısa izahlar<small>Paket və bölmə açıqlamaları</small></span><input type="checkbox" id="tSub"></label>
+    </div>
+    <div class="sg"><h4>Effektlər</h4>
+      <label class="tg"><span>Animasiyalar<small>Hərəkət və keçidlər</small></span><input type="checkbox" id="tMotion"></label>
+      <label class="tg"><span>Qiymət parıltısı</span><input type="checkbox" id="tGlow"></label>
+      <label class="tg"><span>Fon naxışı<small>Kartlardakı xəttli naxış</small></span><input type="checkbox" id="tPattern"></label>
+      <label class="tg"><span>Titrəmə<small>Toxunanda telefon titrəsin</small></span><input type="checkbox" id="tVib"></label>
+    </div>
+  </div>
+  <div class="sfoot"><button class="gbtn dbtn" id="setReset" type="button">Sıfırla</button><button class="gbtn" type="button" data-close>Hazırdır</button></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Səbət">
+  <div class="grab"></div>
+  <div class="dh"><h3>Səbət</h3><button class="clr" id="clear">Hamısını sil</button><button class="x cut" data-close aria-label="Bağla">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df">
+    <div class="row"><span>Əvvəlki qiymət</span><s id="oldTot">0 ₼</s></div>
+    <div class="row" style="color:var(--ok)"><span>Endirim</span><span id="saveTot">0 ₼</span></div>
+    <div class="row tot"><span>Cəmi</span><span id="tot">0 ₼</span></div>
+    <button class="gbtn" id="checkout">Sifarişi rəsmiləşdir</button>
+  </div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box cut">
+    <form id="form" novalidate>
+      <h3 id="mt">Sifariş</h3>
+      <p class="sub">Almazlar bu ID-yə yüklənəcək.</p>
+      <div class="mini" id="mini"></div>
+      <label for="pid">Free Fire Player ID</label>
+      <input type="text" id="pid" inputmode="numeric" autocomplete="off" placeholder="məs. 1234567890" maxlength="12">
+      <label for="nick">Oyundakı adın</label>
+      <input type="text" id="nick" autocomplete="nickname" placeholder="Nickname" maxlength="24">
+      <label for="phone">Əlaqə nömrəsi (WhatsApp)</label>
+      <input type="tel" id="phone" autocomplete="tel" placeholder="+994 50 000 00 00">
+      <label>Ödəniş üsulu</label>
+      <div class="pays">
+        <label><input type="radio" name="pay" id="pay1" value="Bank kartı" checked>Kart</label>
+        <label><input type="radio" name="pay" id="pay2" value="M10">M10</label>
+        <label><input type="radio" name="pay" id="pay3" value="MilliÖn">MilliÖn</label>
+      </div>
+      <div class="err" id="err"></div>
+      <div class="row tot"><span>Ödəniləcək</span><span id="mtot">0 ₼</span></div>
+      <div class="acts"><button class="gbtn" type="submit">Təsdiqlə</button><button class="gbtn dbtn" type="button" data-back>← Səbətə qayıt</button></div>
+    </form>
+    <div class="ok" id="done" hidden>
+      <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#3ee08f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+      <h3 style="margin-top:8px">Sifariş hazırdır</h3>
+      <div class="code" id="ocode"></div>
+      <div class="sum" id="osum"></div>
+      <div class="acts"><a class="gbtn" id="wa" href="#" target="_blank" rel="noopener">WhatsApp ilə göndər</a><button class="gbtn dbtn" id="copy" type="button">Sifarişi kopyala</button><button class="gbtn dbtn" type="button" data-close>Bağla</button></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="position:fixed;inset:auto 0 0;margin:0;padding:12px;background:#d8394a;color:#fff;text-align:center;font-weight:700">Sifariş vermək üçün brauzerdə JavaScript-i aktiv edin.</p></noscript>
+
+<script>
+{
+const WHATSAPP = ""; // Mağazanın WhatsApp nömrəsi, məs: "994501234567"
+const RATE = 1.7, MAXQ = 20;
+// tier: almaz şəklindəki almaz sayı
+const P = [
+ {id:"d110",cat:"almaz",a:"110",n:"Almaz",s:"Kiçik yükləmə",usd:.78,d:30,tier:1},
+ {id:"d341",cat:"almaz",a:"341",n:"Almaz",s:"Gündəlik oyunçu",usd:2.38,d:32,tier:2},
+ {id:"d572",cat:"almaz",a:"572",n:"Almaz",s:"Ən çox seçilən",usd:3.87,d:35,tier:3,r:"Populyar"},
+ {id:"d1166",cat:"almaz",a:"1166",n:"Almaz",s:"Bundle və skinlər",usd:7.75,d:38,tier:4},
+ {id:"d2398",cat:"almaz",a:"2398",n:"Almaz",s:"Elite Pass + əlavə",usd:15.51,d:40,tier:5},
+ {id:"d6160",cat:"almaz",a:"6160",n:"Almaz",s:"Maksimum paket",usd:39.29,d:45,tier:6,r:"Ən sərfəli"},
+ {id:"wl",cat:"uzv",n:"Həftəlik Lite",s:"Yüngül həftəlik",usd:.37,d:30,k:"7"},
+ {id:"wk",cat:"uzv",n:"Həftəlik Üzvlük",s:"7 gün gündəlik bonus",usd:1.55,d:33,k:"7"},
+ {id:"mo",cat:"uzv",n:"Aylıq Üzvlük",s:"30 gün gündəlik bonus",usd:5.58,d:40,k:"30",r:"Top seçim"},
+ {id:"e3",cat:"evo",n:"Evo Access",s:"3 günlük giriş",usd:.42,d:28,k:"3D"},
+ {id:"e7",cat:"evo",n:"Evo Access",s:"7 günlük giriş",usd:.71,d:32,k:"7D"},
+ {id:"e30",cat:"evo",n:"Evo Access",s:"30 günlük giriş",usd:2.09,d:38,k:"30D"},
+ {id:"lv0",cat:"lv",n:"Yeni Başlayan",s:"Başlanğıc paketi",usd:.21,d:30,k:"NEW"},
+ {id:"lv6",cat:"lv",n:"Səviyyə 6",s:"Səviyyə artırma paketi",usd:.29,d:30,k:"6"},
+ {id:"lv10",cat:"lv",n:"Səviyyə 10",s:"Səviyyə artırma paketi",usd:.52,d:32,k:"10"},
+ {id:"lv15",cat:"lv",n:"Səviyyə 15",s:"Səviyyə artırma paketi",usd:.52,d:32,k:"15"},
+ {id:"lv20",cat:"lv",n:"Səviyyə 20",s:"Səviyyə artırma paketi",usd:.52,d:32,k:"20"},
+ {id:"lv25",cat:"lv",n:"Səviyyə 25",s:"Səviyyə artırma paketi",usd:.52,d:32,k:"25"},
+ {id:"lv30",cat:"lv",n:"Səviyyə 30",s:"Səviyyə artırma paketi",usd:.74,d:35,k:"30"}
+];
+P.forEach(p=>{p.p=Math.round(p.usd*RATE*100)/100;p.o=Math.round(p.p/(1-p.d/100)*100)/100;p.label=p.a?p.a+" Almaz":p.n+(p.cat=="evo"?" "+p.k:"")});
+const BY=Object.fromEntries(P.map(p=>[p.id,p]));
+const CATS=[["all","Hamısı"],["almaz","Almaz"],["uzv","Üzvlük"],["evo","Evo Access"],["lv","Səviyyə"]];
+// kateqoriya rəngləri: t1/t2 kart fonu, tb çərçivə, tg parıltı, tc vurğu
+const TH={
+ almaz:{tc:"#9fd8ec"},uzv:{tc:"#e8c15a"},evo:{tc:"#f08aa8"},lv:{tc:"#7fd6a6"}
+};
+const GS={
+ almaz:{gc:"#3fa9f5",gbg:"rgba(30,90,160,.22)",d:"Oyun valyutası — skin, bundle, Elite Pass üçün",ic:'<path d="M-18-4-10-12H10L18-4 0 16Z" fill="url(#gmA)" stroke="#0b2f63" stroke-width="1.2"/><path d="M-8-11H8L5-5H-5Z" fill="#c9f1ff" opacity=".7"/>'},
+ uzv:{gc:"#e8b33a",gbg:"rgba(150,105,20,.22)",d:"Hər gün avtomatik almaz bonusu",ic:'<path d="M-16-6-8 2 0-12 8 2 16-6 12 12H-12Z" fill="#ffc933" stroke="#6b4e10" stroke-width="1.2"/>'},
+ evo:{gc:"#e0577f",gbg:"rgba(150,30,70,.22)",d:"Evo silahlara müvəqqəti giriş",ic:'<path d="M3-14-9 3H0L-3 15 9-3H0Z" fill="#ff6f9a" stroke="#5a1028" stroke-width="1.2"/>'},
+ lv:{gc:"#3cc47f",gbg:"rgba(30,120,70,.22)",d:"Səviyyəyə çatanda açılan paketlər",ic:'<path d="M0-15 13-8V6L0 15-13 6V-8Z" fill="#173f2c" stroke="#3ee08f" stroke-width="1.6"/><path d="M-6 0 0-6 6 0" fill="none" stroke="#3ee08f" stroke-width="2.4" stroke-linecap="round"/>'}
+};
+const thv=c=>Object.entries(TH[c]).map(([k,v])=>`--${k}:${v}`).join(";");
+
+// --- Orijinal SVG şəkillər ---
+// Klassik kəsimli almaz (gradientlər səhifədəki gizli <defs>-dədir)
+function gem(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
+ <path d="M-18-4-10-12H10L18-4 0 16Z" fill="url(#gmA)" stroke="#0b2f63" stroke-width="1.1" stroke-linejoin="round"/>
+ <path d="M-18-4H18" stroke="#1a5ea8" stroke-width=".9"/>
+ <path d="M-10-12-6-4 0-12 6-4 10-12M-6-4 0 16 6-4M-12-4 0 16M12-4 0 16" fill="none" stroke="#7fd2ff" stroke-width=".7" opacity=".75"/>
+ <path d="M-8-11H8L5-5H-5Z" fill="#c9f1ff" opacity=".7"/>
+ <path d="M-18-4-10-12-6-4Z" fill="#fff" opacity=".25"/><path d="M6-4 0 16 12-4Z" fill="#0a2f6e" opacity=".35"/></g>`}
+const G=a=>a.slice().sort((p,q)=>p[1]-q[1]).map(g=>gem(...g)).join("");
+const shadow=(rx)=>`<ellipse cx="60" cy="101" rx="${rx}" ry="5" fill="#000" opacity=".45"/>`;
+const SACK=(big)=>`<path d="M${big?26:32} 100C${big?16:23} 96 ${big?18:22} 70 ${big?32:36} 58H${big?88:84}C${big?102:98} 70 ${big?104:97} 96 ${big?94:88} 100Z" fill="url(#skA)" stroke="#2a1a0c" stroke-width="1.2"/>
+ <path d="M${big?34:38} 66Q60 72 ${big?86:82} 66" fill="none" stroke="#c9a15b" stroke-width="3.2" stroke-linecap="round"/>
+ <path d="M${big?40:44} 82l4 6M${big?72:70} 86l5-5M${big?54:56} 92l3-4" stroke="#5a3a1c" stroke-width="1.2" stroke-linecap="round"/>
+ <ellipse cx="60" cy="58" rx="${big?30:25}" ry="7" fill="#24160a"/>`;
+const CHEST_BACK=`<path d="M22 62 27 30H93L98 62Z" fill="#3e2512" stroke="#1d1007" stroke-width="1.2"/><path d="M27 30H93" stroke="#b8923a" stroke-width="4"/><path d="M34 30 31 62M86 30 89 62" stroke="#a9853a" stroke-width="3"/>`;
+const CHEST_FRONT=`<rect x="20" y="62" width="80" height="38" rx="2" fill="url(#wdA)" stroke="#1d1007" stroke-width="1.2"/>
+ <path d="M20 75H100M20 88H100" stroke="#3b2312" stroke-width="1"/>
+ <path d="M30 62V100M90 62V100" stroke="#c9a14a" stroke-width="5"/><path d="M20 63H100" stroke="#d6b05a" stroke-width="3"/>
+ <rect x="53" y="68" width="14" height="16" rx="2" fill="#d6b05a" stroke="#6b4e18"/><circle cx="60" cy="75" r="2" fill="#3b2a0a"/><path d="M60 76v4" stroke="#3b2a0a" stroke-width="1.6"/>`;
+const ART_ALMAZ={
+ 1:()=>shadow(24)+G([[48,88,.78],[72,88,.78],[60,74,.9]]),
+ 2:()=>shadow(40)+G([[40,78,.72],[60,72,.82],[80,78,.72],[28,92,.7],[50,92,.78],[72,92,.78],[93,92,.68]]),
+ 3:()=>shadow(32)+SACK(false)+G([[45,55,.55],[60,52,.62],[75,55,.55],[52,46,.52],[68,46,.52]]),
+ 4:()=>shadow(46)+SACK(true)+G([[38,56,.55],[52,52,.6],[66,50,.62],[80,55,.56],[45,44,.55],[60,40,.62],[74,44,.55],[18,96,.55],[100,96,.55],[108,90,.42]]),
+ 5:()=>shadow(48)+CHEST_BACK+G([[32,60,.55],[46,57,.6],[60,56,.62],[74,57,.6],[88,60,.55],[40,49,.55],[54,47,.6],[68,47,.6],[82,50,.52],[61,40,.58]])+CHEST_FRONT,
+ 6:()=>shadow(56)+CHEST_BACK+G([[30,60,.58],[44,56,.62],[58,55,.65],[72,56,.62],[87,60,.58],[36,48,.58],[50,45,.62],[64,44,.65],[79,47,.6],[44,36,.56],[58,32,.62],[72,36,.56],[58,22,.55]])+CHEST_FRONT+G([[10,97,.55],[22,100,.48],[100,98,.55],[112,94,.45],[90,103,.4]])
+};
+function pile(t){return `<svg viewBox="0 0 120 110">${ART_ALMAZ[t]()}</svg>`}
+function crown(k){return `<svg viewBox="0 0 120 110">
+ <ellipse cx="60" cy="100" rx="34" ry="6" fill="#000" opacity=".3"/>
+ <path d="M24 40 42 58 60 26 78 58 96 40 88 86H32Z" fill="#ffc933"/><path d="M32 86h56l-3 10H35Z" fill="#d68a10"/>
+ <path d="M60 26 78 58 96 40 88 86H60Z" fill="#e8a91c"/>
+ <circle cx="24" cy="38" r="6" fill="#ffe07a"/><circle cx="60" cy="22" r="7" fill="#ffe07a"/><circle cx="96" cy="38" r="6" fill="#ffe07a"/>
+ ${gem(60,66,.42)}
+ <rect x="31" y="80" width="58" height="19" rx="3" fill="#1e1708" stroke="#ffc933" stroke-width="1.5"/>
+ <text x="60" y="94.5" text-anchor="middle" font-family="Exo 2,sans-serif" font-weight="900" font-size="13" fill="#ffc933">${k} GÜN</text></svg>`}
+function bolt(k){return `<svg viewBox="0 0 120 110">
+ <ellipse cx="60" cy="100" rx="32" ry="6" fill="#000" opacity=".3"/>
+ <path d="M60 6 98 22v30c0 24-16 40-38 50C38 92 22 76 22 52V22Z" fill="#2a0e19" stroke="#ff6f9a" stroke-width="3"/>
+ <path d="M60 14 90 27v25c0 19-12 32-30 40-18-8-30-21-30-40V27Z" fill="#4a1c2c"/>
+ <path d="M66 22 44 56h14l-6 28 24-36H62Z" fill="#ff6f9a"/><path d="M66 22 52 48h10Z" fill="#ffc2d4"/>
+ <rect x="36" y="80" width="48" height="18" fill="#ff6f9a"/><text x="60" y="94.5" text-anchor="middle" font-family="Saira Condensed,sans-serif" font-weight="900" font-size="15" fill="#2a0e19">${k}</text></svg>`}
+function badge(k){const big=k.length>2;return `<svg viewBox="0 0 120 110">
+ <ellipse cx="60" cy="100" rx="32" ry="6" fill="#000" opacity=".3"/>
+ <path d="M60 6 96 26v42L60 96 24 68V26Z" fill="#0a1c14" stroke="#3ee08f" stroke-width="3"/>
+ <path d="M60 16 87 31v32L60 84 33 63V31Z" fill="#173f2c"/>
+ <path d="M44 38 60 26l16 12" fill="none" stroke="#3ee08f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="60" y="${big?70:72}" text-anchor="middle" font-family="Saira Condensed,sans-serif" font-weight="900" font-size="${big?22:32}" fill="#eafff3">${k}</text>
+ <text x="60" y="${big?82:84}" text-anchor="middle" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="10" fill="#3ee08f" letter-spacing="1">${big?"PAKET":"LEVEL"}</text></svg>`}
+const ARTC={};const ART=p=>ARTC[p.id]||(ARTC[p.id]=p.cat=="almaz"?pile(p.tier):p.cat=="uzv"?crown(p.k):p.cat=="evo"?bolt(p.k):badge(p.k));
+
+const FAQ=[
+ ["Almazlar nə vaxt gəlir?","Ödəniş təsdiqləndikdən sonra adətən 1–5 dəqiqə ərzində. Yoğun saatlarda 30 dəqiqəyə qədər çəkə bilər."],
+ ["Hesab şifrəmi verməliyəm?","Xeyr. Yalnız Player ID və oyundakı adın lazımdır. Şifrəni heç kimə vermə."],
+ ["Player ID-ni harada tapım?","Oyuna gir, sol yuxarıdakı profil şəklinə toxun — adının altındakı rəqəmlər sənin ID-ndir."],
+ ["Eyni paketdən bir neçə dənə ala bilərəm?","Bəli. Yaşıl düyməyə hər toxunuşda bir dənə əlavə olunur, sonra + / − ilə sayı dəyiş (maksimum 20)."],
+ ["Hansı ödəniş üsulları var?","Bank kartı ilə köçürmə, M10 və MilliÖn. Sifarişdən sonra ödəniş detalları WhatsApp-da göndərilir."],
+ ["ID-ni səhv yazsam?","Göndərməzdən əvvəl ID-ni yoxla. Səhv ID-yə yüklənmiş almazlar geri qaytarıla bilmir."]
+];
+
+const $=i=>document.getElementById(i);
+const m=v=>v.toFixed(2)+" ₼";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cat="all",cart={};
+try{const c=JSON.parse((localStorage.getItem("dmcart")||localStorage.getItem("smcart"))||"{}");for(const k in c)if(BY[k]&&c[k]>0)cart[k]=Math.min(MAXQ,c[k]|0)}catch(e){}
+try{$("topId").value=((localStorage.getItem("dmid")||localStorage.getItem("smid"))||"").replace(/\D/g,"")}catch(e){}
+const save=()=>{try{localStorage.setItem("dmcart",JSON.stringify(cart))}catch(e){}};
+const vib=()=>{if(window.__noVib)return;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+
+$("bpile").innerHTML=`<g transform="translate(80 30) scale(2)">${ART_ALMAZ[6]()}</g>`;
+$("tabs").innerHTML=CATS.map(([k,l])=>`<button data-c="${k}" aria-pressed="${k==cat}">${l}</button>`).join("");
+$("faq").innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+const ctrl=p=>{const q=cart[p.id]||0;return q
+ ?`<div class="stp"><button type="button" data-q="${p.id}" data-v="-1" aria-label="Azalt">−</button><span><div>${q} ədəd<small>${m(p.p*q)}</small></div></span><button type="button" data-q="${p.id}" data-v="1" aria-label="Artır">+</button></div>`
+ :`<button class="pbtn" type="button" data-q="${p.id}" data-v="1" aria-label="${p.label} — ${m(p.p)}, səbətə at"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>Səbətə at</button>`};
+const head=p=>p.a?`<div class="amt">${p.a}<small>Almaz</small></div>`:`<div class="nm">${p.n}${p.cat=="evo"?" "+p.k:""}</div>`;
+const tile=p=>{const q=cart[p.id]||0;return `
+ <article class="tile cut${q?" in":""}" style="${thv(p.cat)}" data-id="${p.id}" tabindex="0">
+  <div class="art"><span class="disc">-${p.d}%</span>${p.r?`<span class="rib">${p.r}</span>`:""}${q?`<span class="qb">×${q}</span>`:""}${ART(p)}</div>
+  <div class="bd">${head(p)}<div class="sub">${p.s}</div>
+   <div class="pr"><b>${p.p.toFixed(2)}<span> ₼</span></b><s>${m(p.o)}</s></div>
+   <div class="ctl">${ctrl(p)}</div></div>
+ </article>`};
+function draw(){
+ const cs=cat=="all"?CATS.slice(1):CATS.filter(c=>c[0]==cat);
+ $("grid").innerHTML=cs.map(([k,l])=>{const ps=P.filter(p=>p.cat==k);
+  const g=GS[k];
+  return `<section class="group cut" style="--gc:${g.gc};--gbg:${g.gbg}"><div class="gh"><span class="gi"><svg viewBox="-20 -20 40 40" width="26" height="26">${g.ic}</svg></span><div class="gt"><h3>${l}</h3><p>${g.d}</p></div><span class="gn">${ps.length} paket</span></div><div class="grid">${ps.map(tile).join("")}</div></section>`}).join("");
+}
+function patch(id){
+ const el=$("grid").querySelector(`[data-id="${id}"]`);if(!el)return;
+ const p=BY[id],q=cart[id]||0;
+ el.classList.toggle("in",!!q);el.querySelector(".ctl").innerHTML=ctrl(p);
+ let b=el.querySelector(".qb");
+ if(q){if(!b){b=document.createElement("span");b.className="qb";el.querySelector(".art").appendChild(b)}b.textContent="×"+q;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}else if(b)b.remove();
+}
+function totals(){let t=0,o=0,c=0;for(const k in cart){const p=BY[k],q=cart[k];t+=p.p*q;o+=p.o*q;c+=q}return{t,o,c}}
+function drawCart(){
+ const ids=Object.keys(cart),{t,o,c}=totals();
+ $("items").innerHTML=ids.length?ids.map(k=>{const p=BY[k],q=cart[k];
+  return `<div class="it"><div class="th cut" style="${thv(p.cat)}">${ART(p)}</div><div class="nm"><b>${p.label}</b><span>${m(p.p)} · <s>${m(p.o)}</s></span></div><div class="lt">${m(p.p*q)}</div>
+  <div class="qty"><div class="q"><button data-q="${k}" data-v="-1" aria-label="Azalt">−</button><span>${q}</span><button data-q="${k}" data-v="1" aria-label="Artır">+</button></div><button class="del" data-del="${k}">Sil</button></div></div>`}).join("")
+  :'<div class="empty">Səbət boşdur<br><button class="gbtn" data-close>Mağazaya qayıt</button></div>';
+ $("df").hidden=!c;$("clear").hidden=!c;
+ $("tot").textContent=m(t);$("mtot").textContent=m(t);$("oldTot").textContent=m(o);$("saveTot").textContent="−"+m(o-t);
+ $("cartCount").textContent=c||"";$("barCount").textContent=c;
+ $("barTot").textContent=m(t);$("barSave").textContent=c?`${m(o-t)} qənaət`:"";
+ $("bar").classList.toggle("on",!!c);document.body.classList.toggle("has-bar",!!c);
+}
+function setQ(id,d){
+ const before=cart[id]||0,q=Math.max(0,Math.min(MAXQ,before+d));
+ if(q==before){if(d>0)toast("Maksimum "+MAXQ+" ədəd");return}
+ if(q)cart[id]=q;else delete cart[id];
+ save();patch(id);drawCart();vib();
+ if(d>0){const b=$("cartwrap");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+ if(!before&&q)toast(BY[id].label+" səbətdə");
+}
+function toast(s){const e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)}
+let lastFocus=null;
+function sync(){const on=$("drawer").classList.contains("on")||$("modal").classList.contains("on")||$("sp").classList.contains("on");$("scrim").classList.toggle("on",on);document.body.style.overflow=on?"hidden":""}
+function openCart(v){if(v){lastFocus=document.activeElement;$("toast").classList.remove("on")}$("drawer").classList.toggle("on",v);sync();if(v)setTimeout(()=>$("drawer").querySelector(".x").focus(),60)}
+function openModal(v){$("modal").classList.toggle("on",v);sync();if(v){$("form").hidden=false;$("done").hidden=true;$("err").textContent="";
+ if(!$("pid").value)$("pid").value=$("topId").value;
+ $("mini").innerHTML=Object.keys(cart).map(k=>`<span>${BY[k].label} ×${cart[k]}</span>`).join("");
+ setTimeout(()=>($("pid").value?$("nick"):$("pid")).focus({preventScroll:true}),80)}}
+function closeAll(){$("sp").classList.remove("on");openCart(false);openModal(false);if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+
+function idState(){const v=$("topId").value,ok=/^\d{6,12}$/.test(v),e=$("idState");
+ e.textContent=ok?"✓ ID qəbul edildi":v?"ID 6–12 rəqəm olmalıdır":"ID daxil edilməyib";e.classList.toggle("ok",ok)}
+$("topId").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"");try{localStorage.setItem("dmid",e.target.value)}catch(x){}idState()});
+$("pid").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"")});
+idState();
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;
+ $("tabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});draw();
+ const top=$("magaza").getBoundingClientRect().top+scrollY;if(scrollY>top+60)scrollTo({top:top,behavior:"smooth"})});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){e.stopPropagation();return setQ(b.dataset.q,+b.dataset.v)}
+ const c=e.target.closest(".tile");if(c)setQ(c.dataset.id,1)});
+$("grid").addEventListener("keydown",e=>{const c=e.target.closest(".tile");if(!c||e.target!==c)return;
+ if(e.key=="Enter"||e.key==" "||e.key=="+"){e.preventDefault();setQ(c.dataset.id,1)}else if(e.key=="-"||e.key=="Backspace"){e.preventDefault();setQ(c.dataset.id,-1)}});
+$("items").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)return setQ(b.dataset.q,+b.dataset.v);
+ const d=e.target.closest("[data-del]");if(d){delete cart[d.dataset.del];save();patch(d.dataset.del);drawCart()}});
+$("clear").onclick=()=>{const ids=Object.keys(cart);cart={};save();ids.forEach(patch);drawCart();toast("Səbət təmizləndi")};
+$("openCart").onclick=$("barCart").onclick=$("barGo").onclick=()=>openCart(true);
+$("checkout").onclick=()=>{$("drawer").classList.remove("on");openModal(true)};
+$("scrim").onclick=closeAll;
+document.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeAll();if(e.target.closest("[data-back]")){openModal(false);openCart(true)}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
+
+
+
+let msg="";
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const pid=$("pid").value.trim(),nick=$("nick").value.trim(),ph=$("phone").value.trim(),pay=document.querySelector('input[name=pay]:checked').value;
+ const bad=(id,s)=>{$("err").textContent=s;$(id).focus()};
+ if(!/^\d{6,12}$/.test(pid))return bad("pid","Player ID 6–12 rəqəmdən ibarət olmalıdır.");
+ if(!nick)return bad("nick","Oyundakı adını yaz.");
+ if(ph.replace(/\D/g,"").length<9)return bad("phone","Əlaqə nömrəsini düzgün yaz.");
+ const {t}=totals(),code="DM-"+Date.now().toString(36).slice(-6).toUpperCase();
+ const lines=Object.keys(cart).map(k=>`• ${BY[k].label} × ${cart[k]} — ${m(BY[k].p*cart[k])}`).join("\n");
+ msg=`Diamora Shop sifarişi ${code}\n${lines}\nCəmi: ${m(t)}\nPlayer ID: ${pid}\nAd: ${nick}\nƏlaqə: ${ph}\nÖdəniş: ${pay}`;
+ $("ocode").textContent=code;$("osum").textContent=msg;
+ $("wa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+ $("form").hidden=true;$("done").hidden=false;
+ const ids=Object.keys(cart);cart={};save();ids.forEach(patch);drawCart();$("form").reset();
+});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast("Sifariş kopyalandı")}catch(e){toast("Kopyalamaq alınmadı")}};
+
+
+// ================= AYARLAR =================
+const THEMES={
+ gold:{n:"Qızılı gecə",v:{"--bg":"#061017","--p1":"#0c1d26","--p2":"#12303b","--line":"#1f4250","--gold":"#ffc933","--price":"#ffcf3a","--btn":"#2fd27a"}},
+ ice:{n:"Buz mavi",v:{"--bg":"#050c17","--p1":"#0b1830","--p2":"#132748","--line":"#21406a","--gold":"#4cb6ff","--price":"#8fe0ff","--btn":"#2fd27a"}},
+ violet:{n:"Bənövşəyi neon",v:{"--bg":"#0c0918","--p1":"#161130","--p2":"#221a47","--line":"#352a63","--gold":"#a77bff","--price":"#e2c4ff","--btn":"#ff5fa2"}},
+ fire:{n:"Qırmızı alov",v:{"--bg":"#110707","--p1":"#1f0e0d","--p2":"#331614","--line":"#4d2320","--gold":"#ff5a3c","--price":"#ffb347","--btn":"#ffb347"}},
+ emerald:{n:"Zümrüd",v:{"--bg":"#04110c","--p1":"#0a2019","--p2":"#113226","--line":"#1c4a38","--gold":"#3ee08f","--price":"#ffd34d","--btn":"#3ee08f"}},
+ mono:{n:"Qrafit",v:{"--bg":"#0c0d0f","--p1":"#16181b","--p2":"#222529","--line":"#33373c","--gold":"#f2f2f2","--price":"#ffffff","--btn":"#f2f2f2"}}
+};
+const ACC=["#ffc933","#ff8a3d","#ff4d5e","#ff5fa2","#a77bff","#4cb6ff","#3fe0d0","#3ee08f"];
+const PRC=["#ffcf3a","#3ee48a","#ffffff","#8fe0ff","#ff9a6c","#ff7ab8"];
+const BTN=["#2fd27a","#ffc933","#4cb6ff","#ff5fa2","#a77bff","#ff7a3d"];
+const BGS=[["theme","Mövzu"],["graphite","Qrafit"],["black","Tam qara"]];
+const FONTS={
+ h:[["Saira Condensed","800;900"],["Oswald","600;700"],["Russo One",""],["Chakra Petch","600;700"],["Teko","600;700"],["Orbitron","700;900"],["Rajdhani","700"],["Exo 2","800;900"]],
+ b:[["Exo 2","600;700;800;900"],["Inter","400;600;700"],["Manrope","500;700;800"],["Rubik","400;600;700"],["Nunito","500;700;800"],["Montserrat","500;700;800"]],
+ p:[["Saira Condensed","800;900"],["Oswald","600;700"],["Russo One",""],["Orbitron","700;900"],["Teko","600;700"],["Chakra Petch","600;700"],["Exo 2","800;900"]]
+};
+const FALL={h:',"Exo 2",sans-serif',b:',system-ui,sans-serif',p:',"Exo 2",sans-serif'};
+const DEF={theme:"gold",acc:null,price:null,btn:null,bg:"theme",fh:"Saira Condensed",fb:"Exo 2",fp:"Saira Condensed",shape:"cut",size:"normal",zoom:"1",old:true,disc:true,sub:true,motion:true,glow:true,pattern:true,vib:true};
+let st={...DEF};
+try{const d=JSON.parse(localStorage.getItem("dmset")||"null");if(d&&d.st)st={...DEF,...d.st}}catch(e){}
+
+const hex=h=>{h=h.replace("#","");if(h.length==3)h=h.split("").map(c=>c+c).join("");return [0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const toHex=a=>"#"+a.map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,"0")).join("");
+const shade=(h,f)=>toHex(hex(h).map(c=>c*f));
+const lum=h=>{const [r,g,b]=hex(h).map(c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const onText=h=>lum(h)>.35?"#101010":"#ffffff";
+const fontUrl=(name,w)=>"https://fonts.googleapis.com/css2?family="+name.replace(/ /g,"+")+(w?":wght@"+w:"")+"&display=swap";
+const loaded=new Set(["Saira Condensed","Exo 2"]);
+function fontLinks(){const out=[];for(const [k,list] of [["fh","h"],["fb","b"],["fp","p"]]){const f=FONTS[list].find(x=>x[0]==st[k]);if(f&&!["Saira Condensed","Exo 2"].includes(f[0]))out.push(fontUrl(f[0],f[1]))}return [...new Set(out)]}
+function loadFonts(urls){urls.forEach(u=>{if(loaded.has(u))return;loaded.add(u);const l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)})}
+
+function applySet(){
+ const th=THEMES[st.theme]||THEMES.gold,v={...th.v};
+ if(st.acc)v["--gold"]=st.acc;
+ if(st.price)v["--price"]=st.price;
+ if(st.btn)v["--btn"]=st.btn;
+ if(st.bg=="graphite"){v["--bg"]="#0d0e10";v["--p1"]="#17191c";v["--p2"]="#23262a";v["--line"]="#34383d"}
+ if(st.bg=="black"){v["--bg"]="#000";v["--p1"]="#0d0d0f";v["--p2"]="#18181b";v["--line"]="#2a2a2e"}
+ v["--gold2"]=shade(v["--gold"],.78);v["--goldt"]=onText(v["--gold"]);v["--btnt"]=onText(v["--btn"]);
+ v["--fh"]=`"${st.fh}"${FALL.h}`;v["--fb"]=`"${st.fb}"${FALL.b}`;v["--fp"]=`"${st.fp}"${FALL.p}`;
+ v["--z"]=st.zoom;
+ const attrs={shape:st.shape,size:st.size,old:st.old?"on":"off",disc:st.disc?"on":"off",sub:st.sub?"on":"off",motion:st.motion?"on":"off",glow:st.glow?"on":"off",pattern:st.pattern?"on":"off"};
+ const r=document.documentElement;for(const k in v)r.style.setProperty(k,v[k]);for(const k in attrs)r.dataset[k]=attrs[k];
+ window.__noVib=!st.vib;
+ const fonts=fontLinks();loadFonts(fonts);
+ const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=v["--bg"];
+ try{localStorage.setItem("dmset",JSON.stringify({st,vars:v,attrs,fonts}))}catch(e){}
+ drawSet();
+}
+const pressed=(el,sel)=>el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",sel(b)));
+function swatches(id,list,key){
+ $(id).innerHTML=list.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Rəng ${c}"></button>`).join("")+`<label class="cpick" aria-label="Öz rəngini seç"><input type="color" data-k="${key}"></label>`;
+}
+function seg(id,list,key){$(id).innerHTML=list.map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join("");$(id).dataset.k=key}
+function drawSet(){
+ const th=THEMES[st.theme]||THEMES.gold;
+ pressed($("themes"),b=>b.dataset.t==st.theme);
+ pressed($("swAcc"),b=>b.dataset.c==(st.acc||th.v["--gold"]));
+ pressed($("swPrice"),b=>b.dataset.c==(st.price||th.v["--price"]));
+ pressed($("swBtn"),b=>b.dataset.c==(st.btn||th.v["--btn"]));
+ for(const id of ["segBg","segShape","segSize","segZoom"]){const k=$(id).dataset.k;pressed($(id),b=>b.dataset.v==st[k])}
+ $("fH").value=st.fh;$("fB").value=st.fb;$("fP").value=st.fp;
+ for(const [id,k] of [["tOld","old"],["tDisc","disc"],["tSub","sub"],["tMotion","motion"],["tGlow","glow"],["tPattern","pattern"],["tVib","vib"]])$(id).checked=!!st[k];
+}
+$("themes").innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="th" type="button" data-t="${k}"><span class="dots"><i style="background:${t.v["--bg"]};box-shadow:inset 0 0 0 1px #fff3"></i><i style="background:${t.v["--gold"]}"></i><i style="background:${t.v["--price"]}"></i><i style="background:${t.v["--btn"]}"></i></span><b>${t.n}</b></button>`).join("");
+swatches("swAcc",ACC,"acc");swatches("swPrice",PRC,"price");swatches("swBtn",BTN,"btn");
+seg("segBg",BGS,"bg");seg("segShape",[["cut","Kəsik"],["round","Yumru"]],"shape");seg("segSize",[["small","Kiçik"],["normal","Normal"],["big","Böyük"]],"size");seg("segZoom",[["0.9","A−"],["1","A"],["1.1","A+"]],"zoom");
+const opt=l=>l.map(([n])=>`<option value="${n}">${n}</option>`).join("");
+$("fH").innerHTML=opt(FONTS.h);$("fB").innerHTML=opt(FONTS.b);$("fP").innerHTML=opt(FONTS.p);
+
+$("themes").addEventListener("click",e=>{const b=e.target.closest(".th");if(!b)return;st.theme=b.dataset.t;st.acc=st.price=st.btn=null;applySet()});
+for(const [id,k] of [["swAcc","acc"],["swPrice","price"],["swBtn","btn"]]){
+ $(id).addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;st[k]=b.dataset.c;applySet()});
+ $(id).addEventListener("input",e=>{if(e.target.type=="color"){st[k]=e.target.value;applySet()}});
+}
+for(const id of ["segBg","segShape","segSize","segZoom"])$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[$(id).dataset.k]=b.dataset.v;applySet()});
+$("fH").onchange=e=>{st.fh=e.target.value;applySet()};$("fB").onchange=e=>{st.fb=e.target.value;applySet()};$("fP").onchange=e=>{st.fp=e.target.value;applySet()};
+for(const [id,k] of [["tOld","old"],["tDisc","disc"],["tSub","sub"],["tMotion","motion"],["tGlow","glow"],["tPattern","pattern"],["tVib","vib"]])$(id).onchange=e=>{st[k]=e.target.checked;applySet()};
+$("setReset").onclick=()=>{st={...DEF};applySet();toast("Ayarlar sıfırlandı")};
+$("openSet").onclick=()=>{lastFocus=document.activeElement;openCart(false);openModal(false);$("sp").classList.add("on");sync();setTimeout(()=>$("sp").querySelector(".x").focus(),60)};
+applySet();
+
+// Performans: ekrandan kənar animasiyaları dayandır
+const art=document.querySelector(".bart");if(art&&"IntersectionObserver" in window){const io2=new IntersectionObserver(([en])=>art.style.visibility=en.isIntersecting?"":"hidden");io2.observe(document.querySelector(".banner"))}
+
+draw();drawCart();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#pid,#nick,#phone').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

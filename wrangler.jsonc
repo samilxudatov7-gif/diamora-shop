@@ -1,0 +1,8 @@
+{
+  // Diamora Shop — Cloudflare Workers ayarı
+  "name": "diamora-shop",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
