@@ -72,7 +72,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(6,16,23,.88);backdrop-fi
 <header>
   <div class="wrap nav">
     <a class="logo" lang="en" href="#top"><svg width="26" height="26" viewBox="0 0 40 40"><path d="M20 2 37 14 20 38 3 14Z" fill="#2fa8f0"/><path d="M3 14h34L20 38Z" fill="#1253b5"/><path d="M11 14 20 2l9 12Z" fill="#8fe0ff"/></svg>Diamora<b>Shop</b></a>
-    <nav class="links"><a href="#hs" style="color:#ff5a68">Headshot</a><a href="#magaza">Mağaza</a><a href="#nece">Necə işləyir</a><a href="#sual">Suallar</a></nav>
+    <nav class="links"><a href="#magaza">Mağaza</a><a href="#hs" style="color:#ff5a68">Headshot</a><a href="#nece">Necə işləyir</a><a href="#sual">Suallar</a></nav>
     <button class="setbtn mbtn cut" id="music" aria-label="Musiqini aç" aria-pressed="false"><svg class="on" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><svg class="off" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="m22 9-6 6M16 9l6 6"/></svg><span class="eq"><i></i><i></i><i></i></span></button>
     <button class="setbtn cut" id="openSet" aria-label="Ayarlar"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
     <div class="cartwrap" id="cartwrap"><button class="cartbtn cut" id="openCart" aria-label="Səbət"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg></button><i id="cartCount"></i></div>
@@ -89,12 +89,6 @@ header{position:sticky;top:0;z-index:30;background:rgba(6,16,23,.88);backdrop-fi
 .banner h1 em{font-style:inherit;color:var(--gold)}
 .banner p{margin:0 0 20px;color:#bcd7df;max-width:460px}
 .bact{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.cd{display:flex;align-items:center;gap:6px;margin:0 0 18px;flex-wrap:wrap}
-.cdl{font-size:13px;font-weight:700;color:var(--mute);margin-right:4px}
-.cdb{min-width:58px;padding:6px 8px 4px;text-align:center;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,59,78,.45)}
-.cdb b{display:block;font:900 30px/1 var(--fh);color:#fff}
-.cdb i{display:block;font:700 10.5px var(--fb);font-style:normal;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.cd.live .cdb{display:none}.cd.live .cdl{font:900 20px var(--fh);color:#ff5a68;text-transform:uppercase}
 .hsbtn{background:linear-gradient(180deg,#ff7a85,#ff3b4e 50%,#c81f33)!important;color:#fff!important}
 .bart{position:relative;height:100%;min-height:260px}
 .bart svg{position:absolute;inset:0;width:100%;height:100%}
@@ -109,17 +103,15 @@ header{position:sticky;top:0;z-index:30;background:rgba(6,16,23,.88);backdrop-fi
  .banner p{font-size:14.5px;margin-bottom:16px}
  .bact .gbtn{flex:1}
  .bact .gbtn{padding:0 12px;font-size:15px}
- .cdb{min-width:52px}.cdb b{font-size:26px}
 }
 </style>
 <div class="wrap" id="top">
   <section class="banner cut">
     <div class="bx">
-      <span class="flag">🔥 Bu günə özəl önsifariş</span>
-      <h1>Super endirimlər <em>22:00-da</em></h1>
-      <p>İndidən önsifariş ver, yerini tut. Sifarişin WhatsApp-da qeydə alınır, ödəniş bu axşam həll olunur.</p>
-      <div class="cd" id="cd" aria-live="off"><span class="cdl">Başlamağa qalır</span><div class="cdb"><b id="cdH">00</b><i>saat</i></div><div class="cdb"><b id="cdM">00</b><i>dəq</i></div><div class="cdb"><b id="cdS">00</b><i>san</i></div></div>
-      <div class="bact"><a class="gbtn" href="#magaza">Önsifariş ver</a><a class="gbtn hsbtn" href="#hs">🎯 Headshot ayarı</a></div>
+      <span class="flag">Qış festivalı · 45%-ə qədər endirim</span>
+      <h1>Almaz <em>Mağazası</em></h1>
+      <p>Free Fire üçün almaz, üzvlük və paketlər — manatla, dəqiqələr içində hesabında.</p>
+      <div class="bact"><a class="gbtn" href="#magaza">İndi al</a><a class="gbtn hsbtn" href="#hs">🎯 Headshot ayarı</a></div>
     </div>
     <div class="bart" aria-hidden="true">
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
@@ -243,8 +235,6 @@ header{position:sticky;top:0;z-index:30;background:rgba(6,16,23,.88);backdrop-fi
 .toast.on{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .flag{position:relative;overflow:hidden}
 .flag::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:sweep 3s ease-in-out infinite}
-.cdb b.tick{animation:tick .4s ease-out}
-@keyframes tick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
 .banner h1 em{display:inline-block;animation:glowT 2.6s ease-in-out infinite}
 @keyframes glowT{50%{text-shadow:0 0 26px color-mix(in srgb,var(--gold) 70%,transparent)}}
 .ok svg{animation:okPop .6s cubic-bezier(.3,1.6,.5,1)}
@@ -584,7 +574,7 @@ body.has-bar .toast.on{transform:translate(-50%,-86px)}
       <div class="row2"><label for="fH">Başlıqlar</label><select class="sel" id="fH"></select></div>
       <div class="row2"><label for="fB">Mətn</label><select class="sel" id="fB"></select></div>
       <div class="row2"><label for="fP">Qiymətlər</label><select class="sel" id="fP"></select></div>
-      <div class="fprev"><div class="a">572 Almaz</div><div class="b">Ən çox seçilən paket · sürətli çatdırılma</div><div class="c">5.00 ₼</div></div>
+      <div class="fprev"><div class="a">572 Almaz</div><div class="b">Ən çox seçilən paket · sürətli çatdırılma</div><div class="c">7.70 ₼</div></div>
     </div>
     <div class="sg"><h4>Forma və ölçü</h4>
       <p>Künclər</p><div class="seg" id="segShape"></div>
@@ -615,14 +605,14 @@ body.has-bar .toast.on{transform:translate(-50%,-86px)}
     <div class="row"><span>Əvvəlki qiymət</span><s id="oldTot">0 ₼</s></div>
     <div class="row" style="color:var(--ok)"><span>Endirim</span><span id="saveTot">0 ₼</span></div>
     <div class="row tot"><span>Cəmi</span><span id="tot">0 ₼</span></div>
-    <button class="gbtn" id="checkout">Önsifarişi rəsmiləşdir</button>
+    <button class="gbtn" id="checkout">Sifarişi rəsmiləşdir</button>
   </div>
 </aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="box cut">
     <form id="form" novalidate>
-      <h3 id="mt">Önsifariş</h3>
-      <p class="sub">Sifarişin qeydə alınır, ödəniş bu axşam həll olunur. Hər şey bu ID-yə yüklənəcək.</p>
+      <h3 id="mt">Sifariş</h3>
+      <p class="sub">Almazlar bu ID-yə yüklənəcək.</p>
       <div class="ocnt"><span>Sifariş və ödəniş üçün WhatsApp:</span><a href="https://wa.me/994513087089" target="_blank" rel="noopener"><b>Samil</b> 051 308 70 89</a><a href="https://wa.me/994517168701" target="_blank" rel="noopener"><b>Mətin</b> 051 716 87 01</a><a href="https://wa.me/994506773426" target="_blank" rel="noopener"><b>Vüsal</b> 050 677 34 26</a></div>
       <div class="mini" id="mini"></div>
       <label for="pid">Free Fire Player ID</label>
@@ -641,10 +631,10 @@ body.has-bar .toast.on{transform:translate(-50%,-86px)}
     </form>
     <div class="ok" id="done" hidden>
       <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#3ee08f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
-      <h3 style="margin-top:8px">Önsifariş hazırdır</h3>
+      <h3 style="margin-top:8px">Sifariş hazırdır</h3>
       <div class="code" id="ocode"></div>
       <div class="sum" id="osum"></div>
-      <p class="sub" style="margin:0 0 8px">Önsifarişi WhatsApp-da birinə göndər ki, qeydə alaq. Ödəniş axşam həll olunur:</p><div class="acts"><div class="acts" id="waBox"></div><button class="gbtn dbtn" id="copy" type="button">Sifarişi kopyala</button><button class="gbtn dbtn" type="button" data-close>Bağla</button></div>
+      <p class="sub" style="margin:0 0 8px">Sifarişi WhatsApp-da birinə göndər:</p><div class="acts"><div class="acts" id="waBox"></div><button class="gbtn dbtn" id="copy" type="button">Sifarişi kopyala</button><button class="gbtn dbtn" type="button" data-close>Bağla</button></div>
     </div>
   </div>
 </div>
@@ -658,14 +648,14 @@ const WA=[{n:"Samil",p:"994513087089",t:"051 308 70 89"},{n:"Mətin",p:"99451716
 const RATE = 1.7, MAXQ = 20;
 // tier: almaz şəklindəki almaz sayı
 const P = [
- {id:"d110",cat:"almaz",a:"110",n:"Almaz",s:"Kiçik yükləmə",usd:.78,d:30,tier:1,fix:1},
- {id:"d341",cat:"almaz",a:"341",n:"Almaz",s:"Gündəlik oyunçu",usd:2.38,d:32,tier:2,out:1},
- {id:"d572",cat:"almaz",a:"572",n:"Almaz",s:"Ən çox seçilən",usd:3.87,d:35,tier:3,fix:5},
- {id:"d1166",cat:"almaz",a:"1166",n:"Almaz",s:"Bundle və skinlər",usd:7.75,d:38,tier:4,out:1},
- {id:"d2398",cat:"almaz",a:"2398",n:"Almaz",s:"Elite Pass + əlavə",usd:15.51,d:40,tier:5,out:1},
- {id:"d6160",cat:"almaz",a:"6160",n:"Almaz",s:"Maksimum paket",usd:39.29,d:45,tier:6,r:"Ən sərfəli",out:1},
+ {id:"d110",cat:"almaz",a:"110",n:"Almaz",s:"Kiçik yükləmə",usd:.78,d:30,tier:1},
+ {id:"d341",cat:"almaz",a:"341",n:"Almaz",s:"Gündəlik oyunçu",usd:2.38,d:32,tier:2,set:4.5},
+ {id:"d572",cat:"almaz",a:"572",n:"Almaz",s:"Ən çox seçilən",usd:3.87,d:35,tier:3,r:"Populyar",set:7.7},
+ {id:"d1166",cat:"almaz",a:"1166",n:"Almaz",s:"Bundle və skinlər",usd:7.75,d:38,tier:4},
+ {id:"d2398",cat:"almaz",a:"2398",n:"Almaz",s:"Elite Pass + əlavə",usd:15.51,d:40,tier:5},
+ {id:"d6160",cat:"almaz",a:"6160",n:"Almaz",s:"Maksimum paket",usd:39.29,d:45,tier:6,r:"Ən sərfəli"},
  {id:"wl",cat:"uzv",n:"Həftəlik Lite",s:"Cəmi 90 almaz",usd:.37,d:30,k:"7",al:"90"},
- {id:"wk",cat:"uzv",n:"Həftəlik Üzvlük",s:"Cəmi 450 almaz",usd:1.55,d:33,k:"7",fix:2,al:"450"},
+ {id:"wk",cat:"uzv",n:"Həftəlik Üzvlük",s:"Cəmi 450 almaz",usd:1.55,d:33,k:"7",al:"450"},
  {id:"mo",cat:"uzv",n:"Aylıq Üzvlük",s:"Cəmi 2600 almaz",usd:5.58,d:40,k:"30",r:"Top seçim",al:"2600"},
  {id:"e3",cat:"evo",n:"Evo Access",s:"3 günlük giriş",usd:.42,d:28,k:"3D"},
  {id:"e7",cat:"evo",n:"Evo Access",s:"7 günlük giriş",usd:.71,d:32,k:"7D"},
@@ -678,13 +668,13 @@ const P = [
  {id:"lv25",cat:"lv",n:"Səviyyə 25",s:"Səviyyə artırma paketi",usd:.52,d:32,k:"25"},
  {id:"lv30",cat:"lv",n:"Səviyyə 30",s:"Səviyyə artırma paketi",usd:.74,d:35,k:"30"}
 ];
-// Qiymət qaydası: adi paketlər +20%; qəpik hissəsi 85-dən çoxdursa tam manata qaldırılır.
-// fix olan paketlər — bu günə özəl SUPER endirim qiyməti.
+// Qiymət qaydası: ilkin qiymət (USD × 1.7) + 25%; qəpik hissəsi 85-dən çoxdursa tam manata qaldırılır.
+const MARKUP=1.25;
 const R2=x=>Math.round(x*100)/100;
-const UP=x=>{const y=R2(x*1.2),f=R2(y-Math.floor(y));return f>.85?Math.ceil(y):y};
-P.forEach(p=>{let base=UP(R2(p.usd*RATE));if(p.cat=="evo")base=UP(base); // Evo: daha +20%
-p.o=R2(base/(1-p.d/100));
- if(p.fix){p.p=p.fix;p.d=Math.round((1-p.p/p.o)*100);p.sup=1;p.r="Super endirim"}else p.p=base;
+const UP=x=>{const y=R2(x*MARKUP),f=R2(y-Math.floor(y));return f>.85?Math.ceil(y):y};
+P.forEach(p=>{const base=UP(R2(p.usd*RATE));
+p.o=R2(base/(1-p.d/100));p.p=base;
+ if(p.set){p.p=p.set;p.d=Math.round((1-p.p/p.o)*100)} // əl ilə qoyulan qiymət
  p.label=p.a?p.a+" Almaz":p.n+(p.cat=="evo"?" "+p.k:"")+(p.al?" ("+p.al+" almaz)":"")});
 // Headshot ayarı: hər səviyyənin 3 qazanma yolu (səbətdə hər səviyyədən yalnız biri)
 const HS=[
@@ -700,7 +690,7 @@ const HM=[
 ];
 HS.forEach(h=>HM.forEach(mm=>{const pay=mm.k=="pay";P.push({id:h.b+"_"+mm.k,cat:"hs",hs:h,hm:mm,n:"Headshot · "+h.sh+" ayar",s:mm.n,p:pay?h.price:0,o:pay?h.old:0,d:pay?Math.round((1-h.price/h.old)*100):0,label:"Headshot · "+h.sh+" ayar ("+mm.n+")",one:1})}));
 const BY=Object.fromEntries(P.map(p=>[p.id,p]));
-const CATS=[["all","Hamısı"],["hs","🎯 Headshot"],["almaz","Almaz"],["uzv","Üzvlük"],["evo","Evo Access"],["lv","Səviyyə"]];
+const CATS=[["all","Hamısı"],["almaz","Almaz"],["hs","🎯 Headshot"],["uzv","Üzvlük"],["evo","Evo Access"],["lv","Səviyyə"]];
 // kateqoriya rəngləri: t1/t2 kart fonu, tb çərçivə, tg parıltı, tc vurğu
 const TH={
  hs:{tc:"#ff5a68"},almaz:{tc:"#9fd8ec"},uzv:{tc:"#e8c15a"},evo:{tc:"#f08aa8"},lv:{tc:"#7fd6a6"}
@@ -773,7 +763,6 @@ function reticle(lv){const c=lv>1?"#ffc933":lv==1?"#3fb8ff":"#ff3b4e";return `<s
 const ARTC={};const ART=p=>ARTC[p.id]||(ARTC[p.id]=p.cat=="hs"?reticle(p.hs.lv):p.cat=="almaz"?pile(p.tier):p.cat=="uzv"?crown(p.k):p.cat=="evo"?bolt(p.k):badge(p.k));
 
 const FAQ=[
- ["Önsifariş necə işləyir?","Bu gün istədiyin paketləri səbətə at və sifarişi WhatsApp-da bizə göndər. Biz qeydə alırıq, ödəniş və çatdırılma bu axşam 22:00-dan sonra həll olunur."],
  ["Headshot ayarı nədir?","Telefonuna və oyun tərzinə uyğun oyun daxili ayarlardır: həssaslıq, düymə yerləşimi və s. Heç bir proqram və ya hilə yoxdur, hesab şifrən istənmir."],
  ["Headshot ayarını pulsuz necə qazanım?","İki yol var: real oyunçu dostlarını qrupumuza dəvət etmək və ya öz komandanla adminlərə qarşı oynayıb qalib gəlmək. Səbətdə yolu seç, WhatsApp-da şərtləri izah edəcəyik."],
  ["Almazlar nə vaxt gəlir?","Ödəniş təsdiqləndikdən sonra adətən 1–5 dəqiqə ərzində. Yoğun saatlarda 30 dəqiqəyə qədər çəkə bilər."],
@@ -944,7 +933,7 @@ $("form").addEventListener("submit",e=>{
  if(ph.replace(/\D/g,"").length<9)return bad("phone","Əlaqə nömrəsini düzgün yaz.");
  const {t}=totals(),code="DM-"+Date.now().toString(36).slice(-6).toUpperCase();
  const lines=Object.keys(cart).map(k=>`• ${BY[k].label}${BY[k].one?"":" × "+cart[k]} — ${mp(BY[k].p*cart[k])}`).join("\n");
- msg=`Diamora Shop ÖNSİFARİŞ ${code}\n${lines}\nCəmi: ${m(t)}\nPlayer ID: ${pid}\nƏlaqə: ${ph}\nÖdəniş: ${pay} (axşam)`;
+ msg=`Diamora Shop sifarişi ${code}\n${lines}\nCəmi: ${m(t)}\nPlayer ID: ${pid}\nƏlaqə: ${ph}\nÖdəniş: ${pay}`;
  $("ocode").textContent=code;$("osum").textContent=msg;
  $("waBox").innerHTML=WA.map(w=>`<a class="gbtn wab" href="https://wa.me/${w.p}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z"/></svg>${w.n} · ${w.t}</a>`).join("");
  $("form").hidden=true;$("done").hidden=false;SFX.ok();setTimeout(()=>burst($("done").querySelector("svg")),60);
@@ -1037,10 +1026,6 @@ $("setReset").onclick=()=>{st={...DEF};applySet();toast("Ayarlar sıfırlandı")
 $("openSet").onclick=()=>{lastFocus=document.activeElement;openCart(false);openModal(false);$("sp").classList.add("on");sync();setTimeout(()=>$("sp").querySelector(".x").focus(),60)};
 applySet();
 
-function cdTick(){const now=Date.now(),b=new Date(now+4*36e5),tg=Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate(),18,0,0),d=tg-now,el=$("cd");
- if(d<=0){el.classList.add("live");el.querySelector(".cdl").textContent="⚡ Super endirimlər başladı!";return}
- const f=x=>String(x).padStart(2,"0");$("cdH").textContent=f(Math.floor(d/36e5));$("cdM").textContent=f(Math.floor(d/6e4)%60);const ss=f(Math.floor(d/1e3)%60),se=$("cdS");if(se.textContent!=ss){se.textContent=ss;se.classList.remove("tick");void se.offsetWidth;se.classList.add("tick")}}
-cdTick();setInterval(cdTick,1000);
 // ===== Fon musiqisi: ilk toxunuşda başlayır, düymə ilə açılıb-bağlanır, seçim yadda qalır =====
 {const au=new Audio("music.mp3?v=3"),b=$("music");au.loop=true;au.volume=.35;au.preload="none";
  let want=true;try{want=localStorage.getItem("dmmusic")!=="off"}catch(e){}
