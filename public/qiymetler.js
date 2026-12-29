@@ -23,6 +23,11 @@ window.DM = {
   {id:"d1166", cat:"almaz", a:1166, p:14.00, o:26.58, tier:4},
   {id:"d2398", cat:"almaz", a:2398, p:28.00, o:55.00, r:"Ən sərfəli", tier:5},
   {id:"d6160", cat:"almaz", a:6160, p:87.00, o:151.80, tier:6},
+  // Random paketlər (f = içindən çıxa bilənlər)
+  {id:"rnd1", cat:"rnd", n:"Random 110–2398 almaz", p:4.50, r:"Endirimli", tier:5,
+   f:["110 almaz","341 almaz","572 almaz","1166 almaz","2398 almaz"]},
+  {id:"rnd2", cat:"rnd", n:"Random Abonelik", p:7.00, k:"?",
+   f:["Həftəlik","2 × Həftəlik","Aylıq","2 × Aylıq"]},
   // Üzvlük
   {id:"wl", cat:"uzv", n:"Həftəlik Lite", k:"7", al:90, p:0.79, o:1.13},
   {id:"wk", cat:"uzv", n:"Həftəlik Üzvlük", k:"7", al:450, p:2.89, o:4.93},

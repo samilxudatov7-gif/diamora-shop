@@ -1,4 +1,4 @@
-:root{--bg:#150c28;--bg2:#1f1240;--card:#2a1a52;--card2:#352264;--line:#48337f;--ink:#fff;--mute:#c3b5e6;--tag:#ffcf3f;--tagt:#2a1206;--wa:#25d366;--red:#e8304a;--ok:#5be79a;--z:1;
+:root{--bg:#100920;--bg2:#190e34;--card:#241647;--card2:#2e1d58;--line:#3f2c70;--ink:#fff;--mute:#c3b5e6;--tag:#ffcf3f;--tagt:#2a1206;--wa:#25d366;--red:#e8304a;--ok:#5be79a;--z:1;
 --fh:"Plus Jakarta Sans",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;color-scheme:dark}
 :root[data-theme=black]{--bg:#0b0b0d;--bg2:#121215;--card:#1b1b20;--card2:#26262d;--line:#3a3a44;--mute:#b9b9c4}
 :root[data-theme=night]{--bg:#061017;--bg2:#0a1a22;--card:#10272f;--card2:#17353f;--line:#285061;--mute:#a5c1ca}
